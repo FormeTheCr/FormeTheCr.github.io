@@ -1,6 +1,7 @@
 /* FORME — общая логика сайта */
 
-/* ---------- Тема: светлая и тёмная ---------- */
+/* ---------- Тема: переключатель светлой и тёмной ---------- */
+/* Сама тема выставляется и сохраняется в js/theme.js (подключён в <head>). Здесь — только кнопка. */
 (function initTheme() {
   const toggle = document.querySelector('[data-theme-toggle]');
   const root = document.documentElement;
@@ -9,36 +10,37 @@
   const MOON_SVG =
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
 
-  /* Выбор темы хранится в window.name: он сохраняется при переходах между
-     страницами в одной вкладке и не требует хранилища браузера. */
-  function saveTheme(value) {
-    const rest = String(window.name || '')
-      .split(';')
-      .filter((part) => part && !/^forme_theme=/.test(part));
-    rest.push('forme_theme=' + value);
-    window.name = rest.join(';');
-  }
-
-  /* Тема уже выставлена скриптом в <head>, чтобы не было вспышки светлой темы. */
   let dark = root.getAttribute('data-theme')
     ? root.getAttribute('data-theme') === 'dark'
     : window.matchMedia('(prefers-color-scheme: dark)').matches;
 
+  function renderToggle() {
+    if (!toggle) return;
+    toggle.setAttribute('aria-label', dark ? 'Переключить на светлую тему' : 'Переключить на тёмную тему');
+    toggle.innerHTML = dark ? SUN_SVG : MOON_SVG;
+  }
+
   function apply() {
     root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    if (toggle) {
-      toggle.setAttribute('aria-label', dark ? 'Переключить на светлую тему' : 'Переключить на тёмную тему');
-      toggle.innerHTML = dark ? SUN_SVG : MOON_SVG;
-    }
+    renderToggle();
   }
 
   apply();
+
+  /* Если тема изменилась снаружи (системная тема, другая вкладка), обновляем значок кнопки */
+  new MutationObserver(() => {
+    const nowDark = root.getAttribute('data-theme') === 'dark';
+    if (nowDark !== dark) {
+      dark = nowDark;
+      renderToggle();
+    }
+  }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
   if (toggle) {
     toggle.addEventListener('click', () => {
       dark = !dark;
       apply();
-      saveTheme(dark ? 'dark' : 'light');
+      if (window.FormeTheme) window.FormeTheme.set(dark ? 'dark' : 'light');
     });
   }
 })();
