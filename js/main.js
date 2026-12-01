@@ -48,10 +48,38 @@
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.querySelector('.site-nav');
   if (!toggle || !nav) return;
-  toggle.addEventListener('click', () => {
-    const open = nav.classList.toggle('site-nav--open');
+
+  /* Связываем кнопку и меню для скринридеров на всех страницах */
+  if (!nav.id) nav.id = 'site-nav';
+  toggle.setAttribute('type', 'button');
+  toggle.setAttribute('aria-controls', nav.id);
+
+  function setOpen(open) {
+    nav.classList.toggle('site-nav--open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     toggle.textContent = open ? 'Закрыть' : 'Меню';
+  }
+
+  toggle.addEventListener('click', () => {
+    setOpen(!nav.classList.contains('site-nav--open'));
+  });
+
+  /* Переход по ссылке закрывает меню (важно для якорных ссылок на той же странице) */
+  nav.addEventListener('click', (e) => {
+    if (e.target.closest('a')) setOpen(false);
+  });
+
+  /* Escape закрывает меню и возвращает фокус на кнопку */
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('site-nav--open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  /* При расширении окна до десктопа сбрасываем состояние мобильного меню */
+  window.matchMedia('(min-width: 701px)').addEventListener('change', (e) => {
+    if (e.matches) setOpen(false);
   });
 })();
 
