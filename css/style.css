@@ -36,7 +36,7 @@
   --color-border: #d8ccb4;
   --color-text: #29221a;
   --color-text-muted: #736a5c;
-  --color-text-faint: #a99e8c;
+  --color-text-faint: #766c5b;
   --color-text-inverse: #fdfaf4;
   --color-primary: #bc4b1f;
   --color-primary-hover: #9d3a15;
@@ -80,7 +80,7 @@
   --color-border: #463c2c;
   --color-text: #ece4d4;
   --color-text-muted: #ab9f8a;
-  --color-text-faint: #7d7362;
+  --color-text-faint: #9c917c;
   --color-text-inverse: #241f19;
   --color-primary: #e0703c;
   --color-primary-hover: #ec8557;
@@ -110,8 +110,8 @@
 }
 
 html {
-  -webkit-text-size-adjust: none;
-  text-size-adjust: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -257,7 +257,7 @@ select {
 
 .logo__sub {
   font-family: var(--font-body);
-  font-size: 0.58rem;
+  font-size: 0.7rem;
   color: var(--color-text-muted);
   font-weight: 600;
   letter-spacing: 0.16em;
