@@ -10,15 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="css/style.css">
-  <script>
-    /* Ставим тему до отрисовки страницы, чтобы не было вспышки светлой темы.
-       Выбор темы переносится между страницами через window.name (в пределах вкладки). */
-    (function () {
-      var m = /(?:^|;)forme_theme=(dark|light)(?:;|$)/.exec(window.name || '');
-      var theme = m ? m[1] : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme', theme);
-    })();
-  </script>
+  <script src="js/theme.js"></script>
 </head>
 <body>
   <header class="site-header">
