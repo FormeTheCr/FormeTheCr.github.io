@@ -1,0 +1,39 @@
+/* FORME — аватары дизайнеров: монограмма или портрет.
+   Форма (квадрат, арка, овал, грань) задаётся в style.css по data-shape. */
+
+.avatar {
+  overflow: hidden;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.16);
+}
+
+/* Тёмные цвета в тёмной теме не должны сливаться с фоном */
+[data-theme='dark'] .avatar:not(.avatar--photo) {
+  box-shadow:
+    inset 0 0 0 2px rgb(255 255 255 / 0.16),
+    0 0 0 1.5px var(--color-border);
+}
+
+.avatar--photo {
+  box-shadow: none;
+}
+
+.avatar--photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.avatar-credit {
+  margin-top: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.avatar-credit a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
